@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL 2026 — Tracker Constance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --border: #1f2d45;
+  --text: #e8edf5;
+  --muted: #4a5568;
+  --accent: #3b82f6;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --reading: #8b5cf6;
+  --listening: #06b6d4;
+  --speaking: #f97316;
+  --writing: #10b981;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Source Serif 4', Georgia, serif; min-height: 100vh; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  padding: 32px 24px 24px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%);
+}
+.header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: white;
+  position: relative;
+}
+.header h1 span { color: #60a5fa; }
+.exam-date {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+  position: relative;
+}
+.exam-date strong { color: #f59e0b; }
+
+/* GLOBAL STATS */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  background: var(--surface);
+  padding: 16px 20px;
+  text-align: center;
+}
+.stat-n {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+/* MAIN */
+.main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* SECTION */
+.section {
+  margin-bottom: 24px;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.section-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  flex: 1;
+}
+.section-meta { font-size: 12px; color: var(--muted); }
+.section-progress {
+  margin-left: auto;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; margin-left: 8px; }
+.section.open .chevron { transform: rotate(180deg); }
+
+/* PROGRESS BAR */
+.prog-bar {
+  height: 3px;
+  background: var(--border);
+  margin: 0 20px;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s;
+}
+
+/* TASKS */
+.tasks { display: none; padding: 12px 20px 20px; }
+.section.open .tasks { display: block; }
+
+.task-group { margin-bottom: 20px; }
+.task-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.task-row:hover { background: rgba(255,255,255,0.03); }
+
+.checkboxes {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cb {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.cb:hover { border-color: var(--accent); }
+.cb.checked {
+  border-color: transparent;
+  background: var(--green);
+}
+.cb.checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.task-info { flex: 1; }
+.task-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+.task-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.task-score {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(59,130,246,0.1);
+  color: #60a5fa;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* DAY LABELS */
+.day-labels {
+  display: flex;
+  gap: 6px;
+  padding: 0 20px 8px;
+  justify-content: flex-end;
+}
+.day-label {
+  width: 22px;
+  text-align: center;
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* SCORE BADGE */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+.score-ok { background: rgba(16,185,129,0.1); color: #34d399; }
+.score-warn { background: rgba(245,158,11,0.1); color: #fbbf24; }
+.score-bad { background: rgba(239,68,68,0.1); color: #f87171; }
+
+/* RESET BTN */
+.reset-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Source Serif 4', Georgia, serif;
+  transition: all 0.2s;
+}
+.reset-btn:hover { color: var(--red); border-color: var(--red); }
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-n { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>TOEFL 2026 — <span>Tracker</span></h1>
+  <div class="exam-date">Examen le <strong>30 juin 2026 à 9h30</strong> · Objectif <strong>105+/120 — Harvard Summer School</strong></div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-n" id="total-done">0</div>
+    <div class="stat-l">Sessions faites</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" id="total-pct">0%</div>
+    <div class="stat-l">Progression</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" id="days-left">8</div>
+    <div class="stat-l">Jours restants</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" id="streak">🔥 0</div>
+    <div class="stat-l">Streak</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- READING -->
+<div class="section open" id="s-reading">
+  <div class="section-header" onclick="toggleSection('s-reading')">
+    <div class="section-dot" style="background:#8b5cf6"></div>
+    <div class="section-title">📖 Reading <span style="font-weight:400;color:#6b7280;font-size:13px">— 35 min · Adaptatif</span></div>
+    <div class="section-progress" id="p-reading" style="color:#8b5cf6">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-reading" style="background:#8b5cf6;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="day-labels" id="dl-reading"></div>
+
+    <div class="task-group">
+      <div class="task-group-title">Complete the Words — Compléter les lettres manquantes</div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Complete the Words — Session complète</div>
+          <div class="task-desc">Tu vois un texte académique avec des mots dont la 2e moitié manque. Tu devines et complètes.</div>
+        </div>
+        <div class="task-score">AWL crucial</div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Read in Daily Life — Textes du quotidien</div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Email / Annonce courte</div>
+          <div class="task-desc">Texte court 15–60 mots. Email, message, mémo. Questions de compréhension rapide.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Affiche / Menu / Facture</div>
+          <div class="task-desc">Texte visuel structuré. Lire vite et trouver l'info précise.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Post de forum / Discussion en ligne</div>
+          <div class="task-desc">Texte conversationnel. Trouver le ton, l'intention, les faits.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Compréhension académique — Passages longs</div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Idée principale / Titre du paragraphe</div>
+          <div class="task-desc">Identifier l'argument central du texte ou d'un paragraphe.</div>
+        </div>
+        <div class="task-score">8/10 ✅</div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Vocabulaire en contexte (AWL)</div>
+          <div class="task-desc">Un mot souligné → quelle définition correspond ? Ton point faible principal.</div>
+        </div>
+        <div class="task-score score-warn">5/10 ⚠️</div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Inférence / Ce que l'auteur implique</div>
+          <div class="task-desc">La réponse n'est pas dans le texte — tu la déduis du contexte.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Détail factuel</div>
+          <div class="task-desc">Trouver une info précise dans le texte rapidement.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="reading">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Référence pronominale</div>
+          <div class="task-desc">"The word 'it' in paragraph 3 refers to..." → identifier le référent.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LISTENING -->
+<div class="section" id="s-listening">
+  <div class="section-header" onclick="toggleSection('s-listening')">
+    <div class="section-dot" style="background:#06b6d4"></div>
+    <div class="section-title">🎧 Listening <span style="font-weight:400;color:#6b7280;font-size:13px">— 29 min · Adaptatif</span></div>
+    <div class="section-progress" id="p-listening" style="color:#06b6d4">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-listening" style="background:#06b6d4;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Listen and Choose a Response</div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Répondre à une courte déclaration</div>
+          <div class="task-desc">Tu entends une phrase (pas de texte). Tu choisis la meilleure réponse parmi 4 options.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Répondre à une question orale</div>
+          <div class="task-desc">Question posée à l'oral uniquement. Pas de répétition possible.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Listen to a Conversation — Campus / Quotidien</div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conversation entre étudiants</div>
+          <div class="task-desc">Note : sujet + "however" + conclusion. Questions sur l'intention et les détails.</div>
+        </div>
+        <div class="task-score score-ok">14/19 ✅</div>
+      </div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conversation étudiant / administration</div>
+          <div class="task-desc">Problème pratique à résoudre. Quelle est la solution proposée ?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Listen to an Announcement</div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Annonce campus</div>
+          <div class="task-desc">Courte annonce officielle. Trouver l'information clé (date, lieu, condition).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Listen to a Lecture — Académique</div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conférence — Idée principale</div>
+          <div class="task-desc">Quel est le point central du prof ? Note le sujet dès le début.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conférence — Détails et exemples</div>
+          <div class="task-desc">Questions sur les faits précis mentionnés. Prendre des notes rapides.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conférence — Organisation / Structure</div>
+          <div class="task-desc">Pourquoi le prof mentionne cet exemple ? Quel est le but de cette partie ?</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="listening">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conférence — Attitude / Ton du prof</div>
+          <div class="task-desc">Le prof est sceptique ? Enthousiaste ? Surpris ? Écoute l'intonation.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SPEAKING -->
+<div class="section" id="s-speaking">
+  <div class="section-header" onclick="toggleSection('s-speaking')">
+    <div class="section-dot" style="background:#f97316"></div>
+    <div class="section-title">🗣️ Speaking <span style="font-weight:400;color:#6b7280;font-size:13px">— 16 min · 2 tâches</span></div>
+    <div class="section-progress" id="p-speaking" style="color:#f97316">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-speaking" style="background:#f97316;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Tâche 1 — Listen and Repeat (7 phrases)</div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Répétition phrases courtes (simples)</div>
+          <div class="task-desc">8–12 sec. Reproduire exactement : mots, rythme, intonation. Pas de paraphrase.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Répétition phrases longues (complexes)</div>
+          <div class="task-desc">Phrases avec subordinées et vocabulaire académique. Mémoriser vite.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Prononciation & intonation</div>
+          <div class="task-desc">Focus sur le stress naturel des mots. Pas d'accent — intelligibilité = clé.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Tâche 2 — Take an Interview (4 questions · 45 sec chacune)</div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Question facile — Préférence personnelle</div>
+          <div class="task-desc">"Do you prefer X or Y?" · Template : Opinion → Raison → Exemple → Conclusion.</div>
+        </div>
+        <div class="task-score score-warn">2.5/4</div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Question moyenne — Opinion argumentée</div>
+          <div class="task-desc">Développer 2 raisons claires. Varier les connecteurs. Zéro "a lot of".</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Question difficile — Sujet abstrait</div>
+          <div class="task-desc">Technologie, société, éducation. Utiliser bridge phrases si blocage.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Fluidité — Zéro hésitation</div>
+          <div class="task-desc">Enregistre-toi. Compte les "uh/um". Objectif : 0 pause &gt;2 sec.</div>
+        </div>
+        <div class="task-score score-bad">⚠️ Priorité</div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Bridge phrases automatiques</div>
+          <div class="task-desc">"What I mean is..." / "A clear example would be..." / "To put it another way..."</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="speaking">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Simulation complète (2 tâches enchaînées)</div>
+          <div class="task-desc">Listen & Repeat puis 4 questions d'affilée. Conditions réelles avec ChatGPT.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- WRITING -->
+<div class="section" id="s-writing">
+  <div class="section-header" onclick="toggleSection('s-writing')">
+    <div class="section-dot" style="background:#10b981"></div>
+    <div class="section-title">✍️ Writing <span style="font-weight:400;color:#6b7280;font-size:13px">— 20 min · 3 tâches</span></div>
+    <div class="section-progress" id="p-writing" style="color:#10b981">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-writing" style="background:#10b981;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Tâche 1 — Build a Sentence (~7 min · 10 phrases)</div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Réorganiser des mots mélangés</div>
+          <div class="task-desc">Drag & drop. Ordre des mots en anglais : Sujet → Verbe → Complément. Parfois 1 mot en trop.</div>
+        </div>
+        <div class="task-score score-bad">Pas encore pratiqué</div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Phrases avec subordonnées</div>
+          <div class="task-desc">"although / because / which / that / when..." — placer la subordonnée au bon endroit.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Phrases questions (word order inversé)</div>
+          <div class="task-desc">"What / How / Why + auxiliaire + sujet + verbe" — l'ordre change avec les questions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Tâche 2 — Write an Email (7 min · 80–120 mots)</div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Email à un professeur</div>
+          <div class="task-desc">Demande formelle. Structure : Salutation → Objet → Détails → Formule de politesse.</div>
+        </div>
+        <div class="task-score score-bad">Pas encore pratiqué</div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Email à l'administration campus</div>
+          <div class="task-desc">Demande pratique (logement, inscription, excuse). Ton formel mais direct.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Email de réponse / suivi</div>
+          <div class="task-desc">Répondre à un email reçu. Remercier + poser une question ou donner une info.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Formules de politesse emails</div>
+          <div class="task-desc">"Dear Prof. X / I am writing to... / I would be grateful if... / Kind regards"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Tâche 3 — Academic Discussion (8–10 min · 120–150 mots)</div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Essai complet — Sujet société</div>
+          <div class="task-desc">Structure : Opinion → Arg 1 + exemple → Arg 2 → Conclusion. Vise 130 mots.</div>
+        </div>
+        <div class="task-score score-ok">20–22/30 ✅</div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Essai complet — Sujet éducation</div>
+          <div class="task-desc">Éliminer : "a lot of" / "peoples" / "go in" / "advantageous AND beneficial".</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Essai complet — Sujet technologie</div>
+          <div class="task-desc">Utiliser : "detrimental / substantial / foster / alleviate / furthermore".</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Relecture checklist (3 min)</div>
+          <div class="task-desc">✓ "social media" sans "the" ✓ "go TO" ✓ pas "peoples" ✓ you OU we ✓ verbe+S</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Contribuer à la discussion (répondre aux 2 étudiants)</div>
+          <div class="task-desc">Mentionner le point de vue d'un étudiant ET ajouter quelque chose de nouveau.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Grammaire Writing — Erreurs récurrentes</div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Sujet singulier → verbe + S</div>
+          <div class="task-desc">"This experience forges / studying builds / social media affects"</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Passé vs Present perfect</div>
+          <div class="task-desc">Souvenir précis → "it was" (pas "it has been"). Depuis → present perfect.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="writing">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Jamais "be" après un modal</div>
+          <div class="task-desc">"should study" (pas "should be study") / "can shape" (pas "can be shape")</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AWL -->
+<div class="section" id="s-awl">
+  <div class="section-header" onclick="toggleSection('s-awl')">
+    <div class="section-dot" style="background:#f59e0b"></div>
+    <div class="section-title">📚 AWL Vocabulaire <span style="font-weight:400;color:#6b7280;font-size:13px">— Levier principal Reading</span></div>
+    <div class="section-progress" id="p-awl" style="color:#f59e0b">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-awl" style="background:#f59e0b;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Sessions flashcards quotidiennes</div>
+      <div class="task-row" data-section="awl">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">20 flashcards AWL — Session matin</div>
+          <div class="task-desc">App AWL. Mode "nouveaux" d'abord, puis "ratés". Objectif : 80% de réussite.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="awl">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">20 flashcards AWL — Session soir</div>
+          <div class="task-desc">Mode "ratés" prioritaire. Répétition espacée.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Mots prioritaires à maîtriser</div>
+      <div class="task-row" data-section="awl">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">praise / assess / facilitate / subsequent / derive</div>
+          <div class="task-desc">Les 5 mots qui ont causé des erreurs en Reading récemment.</div>
+        </div>
+        <div class="task-score score-warn">Priorité haute</div>
+      </div>
+      <div class="task-row" data-section="awl">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">albeit / paramount / foster / alleviate / feasible</div>
+          <div class="task-desc">Mots C1 très fréquents au TOEFL. À utiliser aussi en Writing.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="awl">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">undermine / contradict / substantial / deplete / sustain</div>
+          <div class="task-desc">Verbes et adjectifs académiques pour textes environnement / société.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONJUGAISON -->
+<div class="section" id="s-grammar">
+  <div class="section-header" onclick="toggleSection('s-grammar')">
+    <div class="section-dot" style="background:#e879f9"></div>
+    <div class="section-title">🔤 Grammaire & Conjugaison <span style="font-weight:400;color:#6b7280;font-size:13px">— Fondation de tout</span></div>
+    <div class="section-progress" id="p-grammar" style="color:#e879f9">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-grammar" style="background:#e879f9;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Temps — Règles clés TOEFL</div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Present Perfect vs Prétérit</div>
+          <div class="task-desc">"since / for / already / just" → present perfect. Souvenir précis → prétérit simple.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Past Perfect — "by the time / before"</div>
+          <div class="task-desc">"By the time I arrived, she had already left." Action antérieure dans le passé.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Modaux — jamais "be" après</div>
+          <div class="task-desc">"should study" ✅ / "can shape" ✅ / "must improve" ✅ — jamais "should be study".</div>
+        </div>
+        <div class="task-score score-bad">Erreur récurrente</div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Conditionnel — If + past → would</div>
+          <div class="task-desc">"If I studied more, I would improve." Pas de "would" dans la clause "if".</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Verbes irréguliers — Les essentiels</div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Verbes irréguliers — Groupe 1 (go/went/gone, come/came/come...)</div>
+          <div class="task-desc">Les 20 verbes les plus fréquents au TOEFL. App Verbes Irréguliers.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Verbes irréguliers — Groupe 2 (rise/rose/risen, arise, drive...)</div>
+          <div class="task-desc">Verbes académiques souvent mal conjugués. Drill rapide 10 min.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Accords & Structure</div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Sujet singulier → verbe + S</div>
+          <div class="task-desc">"This experience shapes / studying builds / social media affects" — drill oral.</div>
+        </div>
+        <div class="task-score score-bad">Erreur récurrente</div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">-ING comme sujet ou après préposition</div>
+          <div class="task-desc">"Studying abroad is..." / "Thank you for helping" / "Instead of going..."</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Articles — a / an / the / ∅</div>
+          <div class="task-desc">"social media" (∅) / "a big city" / "the environment". Les faux-amis français.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Cohérence you / we / one</div>
+          <div class="task-desc">Choisir UN pronom et garder partout dans le même paragraphe.</div>
+        </div>
+        <div class="task-score score-bad">Erreur récurrente</div>
+      </div>
+      <div class="task-row" data-section="grammar">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Drill conjugaison — 20 questions</div>
+          <div class="task-desc">App Grammaire 150 questions. Objectif : 10/10. Recommencer jusqu'à score parfait.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TEST COMPLET -->
+<div class="section" id="s-test">
+  <div class="section-header" onclick="toggleSection('s-test')">
+    <div class="section-dot" style="background:#f43f5e"></div>
+    <div class="section-title">🎯 Simulations — Test complet <span style="font-weight:400;color:#6b7280;font-size:13px">— Conditions réelles</span></div>
+    <div class="section-progress" id="p-test" style="color:#f43f5e">0%</div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pb-test" style="background:#f43f5e;width:0%"></div></div>
+  <div class="tasks">
+
+    <div class="task-group">
+      <div class="task-group-title">Simulations par section — Conditions chronométrées</div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Reading complet — 35 min chrono</div>
+          <div class="task-desc">TOEFL Official Practice ou toeflresources.com. Note ton score. Analyse tes erreurs.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Listening complet — 29 min chrono</div>
+          <div class="task-desc">Tatiana TOEFL YouTube ou ETS officiel. Technique : sujet + "however" + conclusion.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Speaking complet — 16 min avec ChatGPT</div>
+          <div class="task-desc">Listen & Repeat (7 phrases) puis Take an Interview (4 questions). Prompt strict.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="8"></div>
+        <div class="task-info">
+          <div class="task-name">Writing complet — 20 min chrono</div>
+          <div class="task-desc">Build a Sentence + Email + Academic Discussion enchaînés. Pas de pause.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Tests blancs complets — 100 min</div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="3"></div>
+        <div class="task-info">
+          <div class="task-name">Test blanc complet #1, #2, #3</div>
+          <div class="task-desc">Idéalement J+3, J+6, J+8. ETS Official Practice Test. Reproduire exactement les conditions.</div>
+        </div>
+        <div class="task-score score-bad">Priorité absolue</div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-title">Logistique J-1 (29 juin)</div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="1"></div>
+        <div class="task-info">
+          <div class="task-name">Vérifier le lieu, l'heure, les documents</div>
+          <div class="task-desc">Examen le 30 juin à 9h30. Pièce d'identité valide. Arriver 30 min en avance.</div>
+        </div>
+      </div>
+      <div class="task-row" data-section="test">
+        <div class="checkboxes" data-count="1"></div>
+        <div class="task-info">
+          <div class="task-name">Révision légère uniquement — Pas de nouveau contenu</div>
+          <div class="task-desc">Relire tes fiches erreurs Writing. Répéter le template Speaking à voix haute. Dormir tôt.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<button class="reset-btn" onclick="resetAll()">🗑 Tout effacer</button>
+
+<!-- SAVE PANEL -->
+<div id="save-btn" onclick="toggleSavePanel()" style="position:fixed;bottom:20px;left:20px;background:#1e293b;border:1px solid #334155;color:#94a3b8;padding:10px 16px;border-radius:100px;font-size:12px;cursor:pointer;font-family:'Source Serif 4',Georgia,serif;transition:all 0.2s;z-index:100;">💾 Sauvegarde</div>
+
+<div id="save-panel" style="display:none;position:fixed;bottom:60px;left:20px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;width:300px;z-index:200;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+  <div style="font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:4px;">💾 Sauvegarde</div>
+  <div style="font-size:11px;color:#64748b;margin-bottom:16px;">Exporte ou importe ta progression</div>
+
+  <button onclick="exportSave()" style="width:100%;padding:10px;background:#3b82f6;color:white;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:'Source Serif 4',Georgia,serif;margin-bottom:8px;">⬇️ Exporter ma progression</button>
+
+  <div style="font-size:11px;color:#64748b;margin-bottom:6px;">Importer une sauvegarde :</div>
+  <textarea id="import-box" placeholder="Colle ton code de sauvegarde ici..." style="width:100%;height:70px;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font-size:11px;padding:8px;resize:none;font-family:monospace;margin-bottom:8px;"></textarea>
+  <button onclick="importSave()" style="width:100%;padding:10px;background:#10b981;color:white;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:'Source Serif 4',Georgia,serif;">⬆️ Importer</button>
+
+  <div id="save-msg" style="margin-top:8px;font-size:11px;text-align:center;color:#10b981;display:none;"></div>
+</div>
+
+<script>
+const DAYS = ['22/6','23/6','24/6','25/6','26/6','27/6','28/6','29/6'];
+const TOTAL_BOXES = { reading: 0, listening: 0, speaking: 0, writing: 0, awl: 0 };
+var state = JSON.parse(localStorage.getItem('toefl26_tracker') || '{}');
+
+function buildCheckboxes() {
+  document.querySelectorAll('.checkboxes[data-count]').forEach(function(container) {
+    var count = parseInt(container.getAttribute('data-count'));
+    var section = container.closest('[data-section]').getAttribute('data-section');
+    var taskId = section + '_' + Array.from(document.querySelectorAll('[data-section="' + section + '"] .checkboxes')).indexOf(container);
+    container.removeAttribute('data-count');
+    container.setAttribute('data-task', taskId);
+    if (!TOTAL_BOXES[section]) TOTAL_BOXES[section] = 0;
+    TOTAL_BOXES[section] += count;
+    for (var i = 0; i < count; i++) {
+      (function(idx) {
+        var cb = document.createElement('div');
+        cb.className = 'cb' + (state[taskId + '_' + idx] ? ' checked' : '');
+        cb.title = DAYS[idx] || ('J' + (idx+1));
+        cb.addEventListener('click', function() {
+          var key = taskId + '_' + idx;
+          state[key] = !state[key];
+          cb.classList.toggle('checked', state[key]);
+          localStorage.setItem('toefl26_tracker', JSON.stringify(state));
+          updateStats();
+        });
+        container.appendChild(cb);
+      })(i);
+    }
+  });
+}
+
+function countSection(section) {
+  var total = 0, done = 0;
+  document.querySelectorAll('[data-section="' + section + '"] .checkboxes').forEach(function(container) {
+    container.querySelectorAll('.cb').forEach(function(cb) { total++; if (cb.classList.contains('checked')) done++; });
+  });
+  return { total: total, done: done };
+}
+
+function updateStats() {
+  var sections = ['reading', 'listening', 'speaking', 'writing', 'awl', 'grammar', 'test'];
+  var grandTotal = 0, grandDone = 0;
+  sections.forEach(function(s) {
+    var r = countSection(s);
+    grandTotal += r.total; grandDone += r.done;
+    var pct = r.total > 0 ? Math.round(r.done / r.total * 100) : 0;
+    var el = document.getElementById('p-' + s);
+    var pb = document.getElementById('pb-' + s);
+    if (el) el.textContent = pct + '%';
+    if (pb) pb.style.width = pct + '%';
+  });
+  var gPct = grandTotal > 0 ? Math.round(grandDone / grandTotal * 100) : 0;
+  document.getElementById('total-done').textContent = grandDone;
+  document.getElementById('total-pct').textContent = gPct + '%';
+  updateStreak();
+}
+
+function updateStreak() {
+  var today = new Date().toDateString();
+  var last = localStorage.getItem('t26_last');
+  var streak = parseInt(localStorage.getItem('t26_streak') || '0');
+  var yest = new Date(Date.now() - 86400000).toDateString();
+  if (last !== today) {
+    if (last === yest) { streak++; } else if (!last) { streak = 1; } else { streak = 1; }
+    localStorage.setItem('t26_streak', streak);
+    localStorage.setItem('t26_last', today);
+  }
+  document.getElementById('streak').textContent = '🔥 ' + streak;
+  var exam = new Date('2026-06-30');
+  var now = new Date();
+  var diff = Math.ceil((exam - now) / 86400000);
+  document.getElementById('days-left').textContent = Math.max(0, diff);
+}
+
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleSavePanel() {
+  var p = document.getElementById('save-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function exportSave() {
+  var data = {
+    state: state,
+    streak: localStorage.getItem('t26_streak'),
+    last: localStorage.getItem('t26_last')
+  };
+  var encoded = btoa(JSON.stringify(data));
+  var msg = document.getElementById('save-msg');
+  navigator.clipboard.writeText(encoded).then(function() {
+    msg.textContent = '✓ Code copié dans le presse-papiers !';
+    msg.style.display = 'block';
+    setTimeout(function() { msg.style.display = 'none'; }, 3000);
+  }).catch(function() {
+    document.getElementById('import-box').value = encoded;
+    msg.textContent = '✓ Code affiché ci-dessus — copie-le !';
+    msg.style.color = '#f59e0b';
+    msg.style.display = 'block';
+  });
+}
+
+function importSave() {
+  var raw = document.getElementById('import-box').value.trim();
+  var msg = document.getElementById('save-msg');
+  try {
+    var data = JSON.parse(atob(raw));
+    state = data.state || {};
+    localStorage.setItem('toefl26_tracker', JSON.stringify(state));
+    if (data.streak) localStorage.setItem('t26_streak', data.streak);
+    if (data.last) localStorage.setItem('t26_last', data.last);
+    document.querySelectorAll('.cb').forEach(function(cb) { cb.classList.remove('checked'); });
+    // Re-render checkboxes state
+    document.querySelectorAll('.checkboxes[data-task]').forEach(function(container) {
+      var taskId = container.getAttribute('data-task');
+      container.querySelectorAll('.cb').forEach(function(cb, idx) {
+        cb.classList.toggle('checked', !!state[taskId + '_' + idx]);
+      });
+    });
+    updateStats();
+    msg.textContent = '✓ Progression restaurée !';
+    msg.style.color = '#10b981';
+    msg.style.display = 'block';
+    setTimeout(function() { msg.style.display = 'none'; }, 3000);
+  } catch(e) {
+    msg.textContent = '✗ Code invalide. Réessaie.';
+    msg.style.color = '#ef4444';
+    msg.style.display = 'block';
+  }
+}
+
+// Close panel on outside click
+document.addEventListener('click', function(e) {
+  var panel = document.getElementById('save-panel');
+  var btn = document.getElementById('save-btn');
+  if (!panel.contains(e.target) && e.target !== btn) {
+    panel.style.display = 'none';
+  }
+});
+
+function resetAll() {
+  if (!confirm('Effacer toute la progression ?')) return;
+  state = {};
+  localStorage.removeItem('toefl26_tracker');
+  document.querySelectorAll('.cb').forEach(function(cb) { cb.classList.remove('checked'); });
+  updateStats();
+}
+
+buildCheckboxes();
+updateStats();
+</script>
+</body>
+</html>
